@@ -24,16 +24,20 @@ mvn package
 
 ## Run
 
-Edit the placeholders in `scripts/submit-k8s.sh`, then:
+The job runs on Kubernetes as a Stackable `SparkApplication` defined in `manifest.yaml`. `run.sh` builds the
+jar, copies it to HDFS and (re)applies the manifest:
 
 ```bash
-scripts/submit-k8s.sh --limit 50000 --partitions 2    # trial run
-scripts/submit-k8s.sh                                 # full run
+./run.sh
 ```
+
+Job arguments go in the manifest's `args` list. For a trial run, add for example `--limit 50000` and
+`--partitions 2`.
 
 Key settings: `spark.executor.cores = --threads` (e.g. 16). The vsearch stage asks for `--threads` CPUs per task
 (stage-level scheduling), so it runs one vsearch process per executor using all its cores; every other stage
-uses `spark.task.cpus=1` and runs one task per core. vsearch's ~30GB is native memory, so it goes in `spark.executor.memoryOverhead` (40g), not the JVM heap.
+uses `spark.task.cpus=1` and runs one task per core. vsearch's memory is native, so it goes in `spark.executor.memoryOverhead`, not the JVM heap: about the UDB size
+plus headroom (roughly 30GB for the 20GB UDB). The pod memory limit must cover heap plus overhead.
 
 ## Output table
 
