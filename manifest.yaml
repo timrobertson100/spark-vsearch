@@ -105,7 +105,6 @@ spec:
 
     # small GTDB UDB or full UDB
     #"spark.executor.memoryOverhead": "10G"
-    #"spark.executor.memoryOverhead": "24G"
     "spark.executor.memoryOverhead": "40G"
     "spark.dynamicAllocation.enabled": "false"
     "spark.speculation": "false"
